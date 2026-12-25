@@ -1,7 +1,3 @@
-"""Flow pictures of a finished run:  python scripts/figures.py work/case 500
-
-Writes centreline.png, floor_level.png, wake.png and surface_pressure.png into the folder above the case.
-"""
 import sys
 from pathlib import Path
 
@@ -18,7 +14,6 @@ mesh = pv.read(VTK / "internal.vtu")
 
 
 def plane(axis, value, first, second, n):
-    """Sample U and p on a plane. first and second are the ranges of the two other axes, n the points along the first."""
     others = [i for i in range(3) if i != "xyz".index(axis)]
     m = int(n * (second[1] - second[0]) / (first[1] - first[0])) + 1
     dims, spacing, origin = [1, 1, 1], [1.0, 1.0, 1.0], [0.0, 0.0, 0.0]

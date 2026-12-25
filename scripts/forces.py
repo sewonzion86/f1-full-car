@@ -1,9 +1,3 @@
-"""Downforce and drag of the car and of its parts, from the pressure on the surface.
-
-    python scripts/forces.py work/case 460 480 500        mean of the saved iterations
-
-Writes work/car_forces.json. Needs numpy and pyvista.
-"""
 import json
 import sys
 from pathlib import Path
@@ -11,12 +5,11 @@ from pathlib import Path
 import numpy as np
 import pyvista as pv
 
-RHO, SPEED, FRONTAL_AREA = 1.225, 50.0, 1.64          # kg/m3, m/s, m2
-FRONT_AXLE, REAR_AXLE = -1.966, 1.456                 # m
+RHO, SPEED, FRONTAL_AREA = 1.225, 50.0, 1.64
+FRONT_AXLE, REAR_AXLE = -1.966, 1.456
 
 
 def faces(case, time, patch):
-    """Centres of the triangles and the pressure force on each of them (N)."""
     s = pv.read(f"{case}/VTK/{Path(case).name}_{time}/boundary/{patch}.vtp").triangulate()
     a, b, c = (np.asarray(s.points, float)[s.faces.reshape(-1, 4)[:, i]] for i in (1, 2, 3))
     return (a + b + c) / 3, RHO * np.asarray(s.cell_data["p"], float)[:, None] * 0.5 * np.cross(b - a, c - a)

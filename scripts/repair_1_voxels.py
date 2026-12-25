@@ -1,4 +1,3 @@
-"""First step of the surface repair: fill a 5 mm grid with the car.   python scripts/repair_1_voxels.py <model.glb>"""
 import sys, trimesh, numpy as np, time, scipy.ndimage as ndi
 t0=time.time()
 sc=trimesh.load(sys.argv[1],force="scene")

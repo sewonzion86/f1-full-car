@@ -1,7 +1,3 @@
-"""Second step: one closed surface around the filled grid, scaled to a width of 2 m.
-
-    python scripts/repair_2_surface.py <blur in grid cells> <level 0..1> <zoom>
-"""
 import numpy as np, scipy.ndimage as ndi, trimesh, time, sys
 from skimage import measure
 sig=float(sys.argv[1]); iso=float(sys.argv[2]); z=float(sys.argv[3])

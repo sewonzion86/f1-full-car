@@ -1,6 +1,4 @@
 name: OpenFOAM v1912
-# Runs the car of the report from the closed surface to the forces (about two million cells, 500 iterations)
-# and compares the result with results/forces.csv.
 on:
   push:
     paths: ["case/**", "geometry/*.gz", "scripts/split_surface.py", "scripts/boundary_conditions.py", "scripts/forces.py", "run/run_case.sh", ".github/workflows/openfoam.yml"]

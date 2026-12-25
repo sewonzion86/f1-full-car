@@ -1,7 +1,3 @@
-"""Write the 0/ fields into the case folder and make top and sides symmetry planes. Run it inside the case.
-
-The ground moves with the air at 50 m/s and the wheels turn at speed / radius.
-"""
 import re
 U=50.0; k=1.5*(0.01*U)**2; om=k/(10*1.5e-5)
 wf=U/0.409; wr=U/0.416

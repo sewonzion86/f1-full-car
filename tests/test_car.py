@@ -1,4 +1,3 @@
-"""Checks without OpenFOAM: the car surface, the split into body and wheels, the moving parts and the table of forces."""
 import csv
 import gzip
 import re
@@ -12,7 +11,7 @@ import trimesh
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from split_surface import split  # noqa: E402
+from split_surface import split
 
 ROWS = {r["part"]: (float(r["downforce_N"]), float(r["drag_N"])) for r in csv.DictReader(open(ROOT / "results" / "forces.csv"))}
 
@@ -26,13 +25,12 @@ def car():
 def test_surface_is_closed(car):
     assert car.is_watertight
     assert car.volume == pytest.approx(0.532, abs=0.002)
-    assert car.extents == pytest.approx([5.36, 1.16, 2.0], abs=0.01)       # length, height, width in m
+    assert car.extents == pytest.approx([5.36, 1.16, 2.0], abs=0.01)
 
 
 def test_frontal_area(car):
-    """Shadow of the car on grids of 10 and 20 mm, extrapolated to a perfectly fine grid."""
     p = np.vstack([car.triangles_center, car.vertices])[:, 1:]
-    p = p[p[:, 0] > 0]                                 # above the road
+    p = p[p[:, 0] > 0]
     area = [len(np.unique(np.floor(p / h).astype(int), axis=0)) * h * h for h in (0.01, 0.02)]
     assert 2 * area[0] - area[1] == pytest.approx(1.64, rel=0.02)
 
@@ -43,7 +41,7 @@ def test_wheels_are_found(car):
     for name, x in (("wheelFront", -1.966), ("wheelRear", 1.456)):
         c = car.triangles_center[parts[name]]
         assert abs(c[:, 0].mean() - x) < 0.05
-        assert abs((c[:, 2] > 0).mean() - 0.5) < 0.05                       # as much on the left as on the right
+        assert abs((c[:, 2] > 0).mean() - 0.5) < 0.05
 
 
 def test_wheels_roll_without_slipping(tmp_path):

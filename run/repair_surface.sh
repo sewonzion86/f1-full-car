@@ -1,5 +1,4 @@
 #!/bin/bash
-# Turn a car model made for display (.glb) into one closed surface:   ./run/repair_surface.sh car.glb <blur> <level> <zoom>
 set -e
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 MODEL=$(readlink -f "${1:?path to the .glb file}")

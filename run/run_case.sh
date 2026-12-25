@@ -1,7 +1,4 @@
 #!/bin/bash
-# The whole car from the closed surface to the forces. Everything is written under work/.
-#   NP=4 ./run/run_case.sh            as in the report: 150 iterations upwind, then second order up to iteration 500
-#   NP=4 ./run/run_case.sh --short    stop after 20 iterations, to test the installation
 set -e
 source "${FOAM_BASHRC:-/usr/share/openfoam/etc/bashrc}" > /dev/null 2>&1 || true
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"

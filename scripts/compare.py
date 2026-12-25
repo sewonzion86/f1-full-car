@@ -1,11 +1,10 @@
-"""Compare a finished run with the values of the report:  python scripts/compare.py work/car_forces.json"""
 import csv
 import json
 import sys
 from pathlib import Path
 
 TABLE = Path(__file__).resolve().parent.parent / "results" / "forces.csv"
-LIMIT = 5.0                                           # percent of the total force
+LIMIT = 5.0
 
 
 def main(name):

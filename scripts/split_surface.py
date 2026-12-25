@@ -1,19 +1,12 @@
-"""Split the closed car surface into body, front wheels and rear wheels, so that the wheels can turn.
-
-    python scripts/split_surface.py <closed surface.stl> <car.stl>
-
-A wheel is everything within 10 mm of the rolling radius around the axle and more than 0.70 m from the centre line.
-"""
 import sys
 
 import numpy as np
 import trimesh
 
-FRONT, REAR = (-1.966, 0.409), (1.456, 0.416)         # axle position and rolling radius in m
+FRONT, REAR = (-1.966, 0.409), (1.456, 0.416)
 
 
 def split(mesh):
-    """Boolean masks of the faces: body, front wheels, rear wheels."""
     c = mesh.triangles_center
 
     def wheel(axle, radius):

@@ -51,11 +51,13 @@ You need OpenFOAM v1912 (`sudo apt install openfoam` on Ubuntu), Python and abou
 
 ```bash
 pip install -r requirements.txt
-NP=4 ./run/run_case.sh --short    # mesh and 20 iterations, to test the installation
-NP=4 ./run/run_case.sh            # the calculation of the report
+NP=4 ./run/run_case.sh --short
+NP=4 ./run/run_case.sh
 python scripts/figures.py work/case 500
-python -m pytest -q               # checks of the surface, the wheels and the forces, without OpenFOAM
+python -m pytest -q
 ```
+
+`--short` makes the mesh and stops after 20 iterations, to test the installation. The second line is the calculation of the report. The last one checks the surface, the wheels and the forces without OpenFOAM.
 
 | Path | Content |
 |---|---|
