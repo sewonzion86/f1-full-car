@@ -1,0 +1,44 @@
+name: OpenFOAM v1912
+# Runs the car of the report from the closed surface to the forces (about two million cells, 500 iterations)
+# and compares the result with results/forces.csv.
+on:
+  push:
+    paths: ["case/**", "geometry/*.gz", "scripts/split_surface.py", "scripts/boundary_conditions.py", "scripts/forces.py", "run/run_case.sh", ".github/workflows/openfoam.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  car:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      NP: 4
+      OMPI_MCA_rmaps_base_oversubscribe: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFOAM v1912 from the Ubuntu archive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openfoam libgl1 > /dev/null
+          pip install -q -r requirements.txt
+      - name: Mesh and flow
+        run: |
+          time ./run/run_case.sh || { tail -n 40 work/case/log.*; exit 1; }
+          grep -E "cells:|non-orthogonality|skewness|Mesh OK|Failed" work/case/log.checkMesh
+      - name: Compare with the report
+        run: |
+          python scripts/compare.py work/car_forces.json | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${PIPESTATUS[0]}
+      - name: Flow pictures
+        run: python scripts/figures.py work/case 500
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-car
+          path: |
+            work/*.png
+            work/car_forces.json
+            work/case/log.*

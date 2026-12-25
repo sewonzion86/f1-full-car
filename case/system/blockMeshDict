@@ -1,0 +1,13 @@
+FoamFile{version 2.0;format ascii;class dictionary;object blockMeshDict;}
+convertToMeters 1;
+vertices ( (-9 0 -6) (14 0 -6) (14 6 -6) (-9 6 -6) (-9 0 6) (14 0 6) (14 6 6) (-9 6 6) );
+blocks ( hex (0 1 2 3 4 5 6 7) (115 30 60) simpleGrading (1 1 1) );
+edges ();
+boundary
+(
+ inlet { type patch; faces ( (0 4 7 3) ); }
+ outlet { type patch; faces ( (1 2 6 5) ); }
+ ground { type wall; faces ( (0 1 5 4) ); }
+ top { type patch; faces ( (3 7 6 2) ); }
+ sides { type patch; faces ( (0 3 2 1) (4 5 6 7) ); }
+);
