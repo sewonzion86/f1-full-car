@@ -24,6 +24,8 @@ From a 3D model made for display to forces and flow pictures: this project repai
 - The wheels lift the car and cause about 35% of the drag.
 - A real car makes three to four times more downforce than drag. This one makes less than its drag, mainly because the repair smoothed the edges, tunnels and diffuser of the floor.
 
+The whole calculation also runs on GitHub in about 35 minutes, from the surface to the forces. It gives 1,564 N of downforce and 2,064 N of drag. That is 0.6% and 0.05% away from the table. The difference comes from the rear wing region.
+
 ![Air speed on the centre line](images/centreline.jpg)
 
 ![Air speed close to the road](images/floor_level.jpg)
